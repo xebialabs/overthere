@@ -188,6 +188,8 @@ dependencies {
         exclude group: 'io.grpc', module: 'grpc-netty-shaded'
     }
     implementation 'io.grpc:grpc-netty-shaded:1.80.0'
+    // Declared explicitly so Maven consumers get the fixed guava (transitive via google-cloud-os-login) (CVE-2026-102554)
+    implementation 'com.google.guava:guava:33.7.2-jre'
 
     // Test dependencies
     testImplementation('com.xebialabs.cloud:overcast:2.5.1') {
@@ -204,7 +206,7 @@ dependencies {
     testImplementation('nl.javadude.assumeng:assumeng:1.2.4') {
         exclude group: "junit", module: "junit"
     }
-    testImplementation 'com.google.guava:guava:33.5.0-jre'
+    testImplementation 'com.google.guava:guava:33.7.2-jre'
 
     testImplementation 'ch.qos.logback:logback-classic:1.5.32'
 }
